@@ -34,12 +34,12 @@ export async function PATCH(request: NextRequest) {
 
   if (type === 'game') {
     await prisma.game.update({
-      where: { id: Number(id) },
+      where: { id: String(id) },
       data: { isActive: Boolean(data.isActive) }
     })
   } else if (type === 'product') {
     await prisma.product.update({
-      where: { id: Number(id) },
+      where: { id: String(id) },
       data: {
         ...(data.modalPrice !== undefined && { modalPrice: Number(data.modalPrice) }),
         ...(data.sellingPrice !== undefined && { sellingPrice: Number(data.sellingPrice) }),
