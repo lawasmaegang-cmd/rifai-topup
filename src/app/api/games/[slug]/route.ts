@@ -3,10 +3,11 @@ import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
-export async function GET(request: NextRequest, { params }: { params: { slug: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
   try {
+    const { slug } = await params
     const game = await prisma.game.findUnique({
-      where: { slug: params.slug, isActive: true },
+      where: { slug, isActive: true },
       include: {
         products: {
           where: { isActive: true },

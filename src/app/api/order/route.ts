@@ -35,7 +35,6 @@ export async function POST(request: NextRequest) {
     }
 
     const orderNumber = generateOrderNumber()
-    const expiresAt = new Date(Date.now() + 60 * 60 * 1000)
 
     const order = await prisma.order.create({
       data: {
@@ -53,7 +52,6 @@ export async function POST(request: NextRequest) {
         contactPhone,
         contactEmail,
         status: 'PENDING',
-        expiresAt,
       },
     })
 
