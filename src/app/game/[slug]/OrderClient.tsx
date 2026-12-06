@@ -1,0 +1,157 @@
+'use client'
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+
+const rupiah = (n: number) => 'Rp' + n.toLocaleString('id-ID')
+
+export default function OrderClient({ game }: { game: any }) {
+  const router = useRouter()
+  const [userId, setUserId] = useState('')
+  const [zoneId, setZoneId] = useState('')
+  const [selectedProduct, setSelectedProduct] = useState<any>(null)
+  const [payment, setPayment] = useState('')
+  const [phone, setPhone] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  const paymentMethods = [
+    { id: 'qris', name: 'QRIS', fee: 0 },
+    { id: 'dana', name: 'DANA', fee: 0 },
+    { id: 'ovo', name: 'OVO', fee: 0 },
+    { id: 'gopay', name: 'GoPay', fee: 0 },
+    { id: 'shopeepay', name: 'ShopeePay', fee: 0 },
+    { id: 'bca', name: 'BCA VA', fee: 1500 },
+    { id: 'bri', name: 'BRI VA', fee: 1500 },
+    { id: 'mandiri', name: 'Mandiri VA', fee: 1500 },
+  ]
+
+  async function beli() {
+    if (!userId || !selectedProduct || !payment || !phone) {
+      alert('Lengkapi semua data!')
+      return
+    }
+    setLoading(true)
+    try {
+      const res = await fetch('/api/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productId: selectedProduct.id,
+          accountUserId: userId,
+          accountZone: zoneId,
+          paymentMethod: payment,
+          contactPhone: phone,
+        }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        alert('✅ Order berhasil!\n\nNomor: ' + data.orderNumber + '\nTotal: ' + rupiah(data.finalAmount))
+        router.push('/cek-pesanan')
+      } else {
+        alert('❌ ' + data.error)
+      }
+    } catch (err) {
+      alert('Terjadi kesalahan')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Step 1: Data Akun */}
+      <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+        <h2 className="text-xl font-bold mb-4 text-purple-400">① Masukkan Data Akun</h2>
+        <input
+          placeholder="User ID"
+          value={userId}
+          onChange={(e) => setUserId(e.target.value)}
+          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white mb-3"
+        />
+        <input
+          placeholder="Zone ID (jika ada)"
+          value={zoneId}
+          onChange={(e) => setZoneId(e.target.value)}
+          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white"
+        />
+      </div>
+
+      {/* Step 2: Pilih Nominal */}
+      <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+        <h2 className="text-xl font-bold mb-4 text-purple-400">② Pilih Nominal</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          {game.products.map((p: any) => (
+            <button
+              key={p.id}
+              onClick={() => setSelectedProduct(p)}
+              className={`p-4 rounded-xl border text-left transition ${
+                selectedProduct?.id === p.id
+                  ? 'border-purple-400 bg-purple-500/20 shadow-lg shadow-purple-500/30'
+                  : 'border-white/10 bg-black/30 hover:border-purple-400/50'
+              }`}
+            >
+              <div className="text-xs text-gray-400">💎 {p.nominal} Diamond</div>
+              <div className="font-bold text-cyan-400">{rupiah(p.sellingPrice)}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Step 3: Metode Pembayaran */}
+      <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+        <h2 className="text-xl font-bold mb-4 text-purple-400">③ Metode Pembayaran</h2>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          {paymentMethods.map((m) => (
+            <button
+              key={m.id}
+              onClick={() => setPayment(m.id)}
+              className={`p-3 rounded-lg border text-sm ${
+                payment === m.id
+                  ? 'border-cyan-400 bg-cyan-500/20'
+                  : 'border-white/10 bg-black/30 hover:border-cyan-400/50'
+              }`}
+            >
+              <div className="font-semibold text-white">{m.name}</div>
+              <div className="text-xs text-gray-400">{m.fee ? '+Rp' + m.fee.toLocaleString('id-ID') : 'No fee'}</div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Step 4: Kontak */}
+      <div className="bg-white/5 p-6 rounded-xl border border-white/10">
+        <h2 className="text-xl font-bold mb-4 text-purple-400">④ Kontak</h2>
+        <input
+          placeholder="Nomor WhatsApp (08xxx)"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white mb-4"
+        />
+
+        {selectedProduct && (
+          <div className="bg-black/40 rounded-lg p-4 mb-4">
+            <div className="flex justify-between mb-2">
+              <span className="text-gray-400">Produk</span>
+              <span className="text-white font-semibold">{selectedProduct.name}</span>
+            </div>
+            <div className="flex justify-between mb-2">
+              <span className="text-gray-400">Harga</span>
+              <span className="text-white">{rupiah(selectedProduct.sellingPrice)}</span>
+            </div>
+            <div className="flex justify-between pt-2 border-t border-white/10">
+              <span className="text-gray-400">Total</span>
+              <span className="text-cyan-400 font-bold text-lg">{rupiah(selectedProduct.sellingPrice)}</span>
+            </div>
+          </div>
+        )}
+
+        <button
+          onClick={beli}
+          disabled={loading}
+          className="w-full py-4 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 font-bold text-white disabled:opacity-50 transition"
+        >
+          {loading ? 'Memproses...' : '🛒 Beli Sekarang'}
+        </button>
+      </div>
+    </div>
+  )
+}
