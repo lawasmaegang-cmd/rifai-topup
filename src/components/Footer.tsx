@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function Footer() {
   const waNumber = '6281376947079' // Nomor WA kamu (sesuai banner)
-  const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent('Halo admin RIFAI Top Up, saya mau tanya.')}`
+  const waLink = `https://wa.me/${waNumber}?text=${encodeURIComponent('Halo min, saya mau tanya.')}`
 
   return (
     <footer className="mt-16 border-t border-white/10 bg-black/40 backdrop-blur">
