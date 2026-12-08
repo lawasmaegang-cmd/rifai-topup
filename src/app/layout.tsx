@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'RIFAI Top Up Ã¢â‚¬â€ Top Up Game Termurah',
+  title: 'RIFAI Top Up ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Top Up Game Termurah',
   description: 'Top up Free Fire, Mobile Legends, PUBG, Genshin, dll.',
 }
 
@@ -18,13 +18,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span className="text-cyan-400"> Top Up</span>
             </Link>
             <div className="flex gap-4 text-sm">
-              <Link href="/cara-order" className="text-white/80 hover:text-white text-sm font-medium">Cara Order</Link><Link href="/cara-order" className="text-white/80 hover:text-white text-sm font-medium">Cara Order</Link><Link href="/cek-pesanan" className="hover:text-purple-400 text-white">Cek Pesanan</Link>
+              <Link href="/cara-order" className="text-white/80 hover:text-white text-sm font-medium">Cara Order</Link><Link href="/cek-pesanan" className="hover:text-purple-400 text-white">Cek Pesanan</Link>
             </div>
           </div>
         </nav>
         <main className="min-h-[calc(100vh-200px)]">{children}</main>
         <footer className="mt-16 border-t border-white/10 bg-black/40 py-8 text-center text-sm text-gray-400">
-          Ã‚Â© 2026 RIFAI Top Up. All rights reserved.
+          Ãƒâ€šÃ‚Â© 2026 RIFAI Top Up. All rights reserved.
         </footer>
       </body>
     </html>
