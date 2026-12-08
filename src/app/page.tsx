@@ -1,11 +1,14 @@
 import { PrismaClient } from '@prisma/client'
 import Link from 'next/link'
-import GameLogo from '@/components/GameLogo'
 
 const prisma = new PrismaClient()
 
+// 3 game yang masuk kategori POPULER
+const POPULAR_SLUGS = ['free-fire', 'free-fire-max', 'mobile-legends']
+
 const GAME_LOGOS: Record<string, string> = {
   'free-fire': '/images/games/free-fire.webp',
+  'free-fire-max': '/images/games/free-fire-max.jpg',
   'mobile-legends': '/images/games/mobile-legends.jpg',
   'pubg-mobile': '/images/games/pubg-mobile.jpg',
   'roblox': '/images/games/roblox.jpg',
@@ -13,64 +16,90 @@ const GAME_LOGOS: Record<string, string> = {
   'valorant': '/images/games/valorant.jpg',
 }
 
+type GameItem = {
+  id: string
+  slug: string
+  name: string
+  badge: string | null
+  description: string | null
+}
+
+function GameCard({ game }: { game: GameItem }) {
+  const logo = GAME_LOGOS[game.slug] || null
+  return (
+    <Link
+      href={`/game/${game.slug}`}
+      className="bg-[#3b2878] hover:bg-[#4c3499] rounded-xl p-4 flex items-center gap-4 transition-all group border border-purple-700/50 shadow-md"
+    >
+      {logo ? (
+        <img src={logo} alt={game.name} className="w-14 h-14 rounded-lg object-cover shadow-sm bg-black/20" />
+      ) : (
+        <div className="w-14 h-14 rounded-lg bg-purple-900 flex items-center justify-center text-2xl shadow-sm">🎮</div>
+      )}
+      <div className="flex-1 min-w-0">
+        <h3 className="text-white font-bold text-sm truncate group-hover:text-purple-200 transition-colors">
+          {game.name}
+        </h3>
+        <p className="text-purple-300 text-xs truncate mt-1">
+          {game.badge || game.description || 'Top Up Termurah'}
+        </p>
+      </div>
+    </Link>
+  )
+}
+
 export default async function Home() {
-  const games = await prisma.game.findMany({
+  const allGames = await prisma.game.findMany({
     where: { isActive: true },
     orderBy: { name: 'asc' },
   })
 
+  const popularGames = allGames.filter((g) => POPULAR_SLUGS.includes(g.slug))
+  const otherGames = allGames.filter((g) => !POPULAR_SLUGS.includes(g.slug))
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* BANNER PAKAI GAMBAR */}
-      <div className="relative mb-8 overflow-hidden rounded-2xl shadow-2xl">
+    <div className="container mx-auto px-4 py-8 max-w-6xl">
+
+      {/* ===== BANNER GAMBAR (BERSIH, TANPA TEKS) ===== */}
+      <div className="rounded-2xl overflow-hidden mb-8 shadow-2xl border border-purple-500/30">
         <img
           src="/images/banner.png"
-          alt="Banner RIFAI Top Up"
-          className="h-48 w-full object-cover md:h-64"
+          alt="RIFAI Top Up Banner"
+          className="w-full h-auto object-cover"
         />
-        {/* Overlay gelap biar teks terbaca */}
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/85 via-blue-900/75 to-cyan-900/60"></div>
-        {/* Isi teks */}
-        <div className="absolute inset-0 flex flex-col justify-center p-6 md:p-8">
-          <h1 className="text-2xl font-bold text-white drop-shadow-lg md:text-4xl">
-            Top Up Game Termurah & Tercepat
-          </h1>
-          <p className="mt-1 text-white/90 drop-shadow md:text-lg">
-            Proses instan, harga bersahabat, layanan 24 jam nonstop.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium text-white backdrop-blur">⚡ Instan</span>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium text-white backdrop-blur">🔒 Aman</span>
-            <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-medium text-white backdrop-blur">💯 Terpercaya</span>
-          </div>
+      </div>
+
+      {/* ===== KATEGORI 1: POPULER ===== */}
+      <div className="bg-gradient-to-r from-purple-700 to-indigo-800 rounded-2xl p-5 md:p-6 mb-6 shadow-lg border border-purple-600/30">
+        <h2 className="text-xl md:text-2xl font-bold text-white flex items-center gap-2">
+          🔥 POPULER SEKARANG!
+        </h2>
+        <p className="text-purple-100 text-xs md:text-sm mt-1">
+          Produk yang paling banyak dicari saat ini.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+        {popularGames.map((game) => (
+          <GameCard key={game.id} game={game} />
+        ))}
+      </div>
+
+      {/* ===== KATEGORI 2: GAME LAINNYA ===== */}
+      <div className="flex items-center gap-3 mb-6">
+        <span className="text-2xl">🎮</span>
+        <div>
+          <h2 className="text-xl md:text-2xl font-bold text-white">Game Lainnya</h2>
+          <p className="text-purple-300 text-xs md:text-sm">Semua pilihan game top-up lainnya.</p>
         </div>
       </div>
 
-      <h2 className="mb-4 text-2xl font-bold text-white">Pilih Game Favoritmu</h2>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-        {games.map((game) => {
-          const logo = GAME_LOGOS[game.slug] || ''
-          return (
-            <Link
-              key={game.id}
-              href={`/game/${game.slug}`}
-              className="group rounded-xl border border-white/10 bg-white/5 p-4 transition-all hover:border-purple-500 hover:bg-white/10 hover:shadow-lg hover:shadow-purple-500/20"
-            >
-              {logo ? (
-                <GameLogo src={logo} alt={game.name} size="large" />
-              ) : (
-                <div className="mb-3 flex h-24 items-center justify-center rounded-lg bg-black/30">
-                  <span className="text-5xl">🎮</span>
-                </div>
-              )}
-              <h3 className="mt-3 text-center font-bold text-white">{game.name}</h3>
-              {game.badge && (
-                <p className="mt-1 text-center text-xs font-medium text-purple-400">{game.badge}</p>
-              )}
-            </Link>
-          )
-        })}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        {otherGames.map((game) => (
+          <GameCard key={game.id} game={game} />
+        ))}
       </div>
+
     </div>
   )
 }
