@@ -70,7 +70,7 @@ export default async function Home() {
         <img
           src="/images/banner.png"
           alt="RIFAI Top Up Banner"
-          className="w-full h-auto object-cover"
+          className="w-full max-h-[250px] md:max-h-[450px] object-center object-cover"
         />
       </div>
 
