@@ -16,7 +16,6 @@ const formatDate = (d: string) => new Date(d).toLocaleString('id-ID', { timeZone
 
 export default function CekPesananPage() {
   const [orderNumber, setOrderNumber] = useState('')
-  const [phone, setPhone] = useState('')
   const [result, setResult] = useState<any>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -27,7 +26,7 @@ export default function CekPesananPage() {
     setError('')
     setResult(null)
 
-    const res = await fetch(`/api/public/order?orderNumber=${encodeURIComponent(orderNumber)}&phone=${encodeURIComponent(phone)}`)
+    const res = await fetch(`/api/public/order?orderNumber=${encodeURIComponent(orderNumber)}`)
     const data = await res.json()
     setLoading(false)
 
@@ -42,7 +41,7 @@ export default function CekPesananPage() {
     <div className="container mx-auto px-4 py-12 max-w-2xl">
       <div className="text-center mb-8">
         <h1 className="text-3xl font-bold text-white mb-2">🔍 Cek Status Pesanan</h1>
-        <p className="text-white/60">Masukkan nomor pesanan dan nomor WhatsApp Anda untuk melihat status.</p>
+        <p className="text-white/60">Masukkan nomor pesanan untuk melihat status pesanan Anda.</p>
       </div>
 
       <form onSubmit={handleSearch} className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-xl space-y-4">
@@ -53,17 +52,6 @@ export default function CekPesananPage() {
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
             placeholder="Contoh: INV-123456"
-            required
-            className="w-full rounded-lg border border-white/15 bg-black/30 px-4 py-3 text-white outline-none focus:border-purple-500"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-medium text-white/80 mb-1">Nomor WhatsApp / HP</label>
-          <input
-            type="text"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="Contoh: 08123456789"
             required
             className="w-full rounded-lg border border-white/15 bg-black/30 px-4 py-3 text-white outline-none focus:border-purple-500"
           />
@@ -84,14 +72,14 @@ export default function CekPesananPage() {
       )}
 
       {result && (
-        <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6 shadow-xl animate-in fade-in slide-in-from-bottom-4">
+        <div className="mt-8 rounded-2xl border border-white/10 bg-white/5 p-6 shadow-xl">
           <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-4">
             <h2 className="text-xl font-bold text-white">Detail Pesanan</h2>
             <span className={`rounded-full px-3 py-1 text-xs font-bold border ${STATUS_COLORS[result.status] || 'bg-gray-500/20 text-gray-300'}`}>
               {result.status}
             </span>
           </div>
-          
+
           <div className="space-y-3 text-sm">
             <div className="flex justify-between">
               <span className="text-white/60">Game</span>
