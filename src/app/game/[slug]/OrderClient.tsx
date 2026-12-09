@@ -22,10 +22,7 @@ export default function OrderClient({ game }: { game: any }) {
   const [phone, setPhone] = useState('')
   const [loading, setLoading] = useState(false)
 
-  // Cek apakah game ini butuh Zone ID
   const requireZone = NEED_ZONE_ID.includes(game.slug)
-  
-  // Cek apakah game ini Roblox (untuk ubah teks User ID jadi Username)
   const isRoblox = game.slug === 'roblox'
 
   const paymentMethods = [
@@ -40,7 +37,6 @@ export default function OrderClient({ game }: { game: any }) {
   ]
 
   async function beli() {
-    // Validasi: kalau game butuh Zone ID, zoneId wajib diisi
     if (!userId || !selectedProduct || !payment || !phone) {
       alert('Lengkapi semua data!')
       return
@@ -139,9 +135,9 @@ export default function OrderClient({ game }: { game: any }) {
         </div>
       </div>
 
-      {/* Step 4: Kontak */}
+      {/* Step 4: Kontak & Ringkasan */}
       <div className="bg-white/5 p-6 rounded-xl border border-white/10">
-        <h2 className="text-xl font-bold mb-4 text-purple-400">④ Kontak</h2>
+        <h2 className="text-xl font-bold mb-4 text-purple-400">④ Kontak & Konfirmasi</h2>
         <input
           placeholder="Nomor WhatsApp (08xxx)"
           value={phone}
@@ -151,6 +147,18 @@ export default function OrderClient({ game }: { game: any }) {
 
         {selectedProduct && (
           <div className="bg-black/40 rounded-lg p-4 mb-4">
+            {/* BARU: Tampilkan User ID / Username & Zone ID */}
+            {userId && (
+              <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
+                <span className="text-gray-400">
+                  {isRoblox ? 'Username' : 'User ID'}{requireZone ? ' & Zone ID' : ''}
+                </span>
+                <span className="text-white font-semibold text-right break-all">
+                  {userId}{requireZone && zoneId ? ` (${zoneId})` : ''}
+                </span>
+              </div>
+            )}
+
             <div className="flex justify-between mb-2">
               <span className="text-gray-400">Produk</span>
               <span className="text-white font-semibold">{selectedProduct.name}</span>
