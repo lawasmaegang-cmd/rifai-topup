@@ -40,10 +40,7 @@ export default function DashboardCharts({ stats, chartData, range }: any) {
               <CartesianGrid strokeDasharray="3 3" stroke="#4c1d95" />
               <XAxis dataKey="date" stroke="#a78bfa" tick={{ fontSize: 12 }} />
               <YAxis stroke="#a78bfa" />
-              <Tooltip 
-                contentStyle={{ backgroundColor: '#1e1b4b', border: '1px solid #4c1d95', borderRadius: '8px' }}
-                formatter={(value: number) => [value, 'Order']}
-              />
+              <Tooltip contentStyle={{ backgroundColor: '#1e1b4b', border: '1px solid #4c1d95', borderRadius: '8px' }} />
               <Bar dataKey="orders" fill="#8b5cf6" radius={[4, 4, 0, 0]} name="Jumlah Order" />
             </BarChart>
           </ResponsiveContainer>
@@ -58,10 +55,10 @@ export default function DashboardCharts({ stats, chartData, range }: any) {
             <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#4c1d95" />
               <XAxis dataKey="date" stroke="#a78bfa" tick={{ fontSize: 12 }} />
-              <YAxis stroke="#a78bfa" tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
-              <Tooltip 
+              <YAxis stroke="#a78bfa" tickFormatter={(v: any) => `${(Number(v) / 1000).toFixed(0)}k`} />
+              <Tooltip
                 contentStyle={{ backgroundColor: '#1e1b4b', border: '1px solid #4c1d95', borderRadius: '8px' }}
-                formatter={(value: number) => [`Rp ${value.toLocaleString('id-ID')}`, 'Pendapatan']}
+                formatter={(value: any) => [`Rp ${Number(value).toLocaleString('id-ID')}`, 'Pendapatan']}
               />
               <Line type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={3} dot={{ r: 4 }} name="Pendapatan" />
             </LineChart>

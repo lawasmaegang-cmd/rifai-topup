@@ -7,12 +7,11 @@ const prisma = new PrismaClient()
 
 type Range = '7d' | '30d' | '1y' | '2y'
 
-export default async function AdminDashboard({ searchParams }: { searchParams: { range?: string } }) {
+export default async function AdminDashboard({ searchParams }: { searchParams: Promise<{ range?: string }> }) {
   await requireAdmin()
+  const params = await searchParams
+  const range: Range = (params.range as Range) || '7d'
 
-  const range: Range = (searchParams.range as Range) || '7d'
-
-  // Hitung tanggal mulai berdasarkan rentang
   const now = new Date()
   let startDate: Date
   let dateFormat: string
@@ -52,28 +51,24 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
     orderBy: { createdAt: 'asc' }
   })
 
-  // Bangun kerangka waktu kosong
   const chartMap: Record<string, { date: string, orders: number, revenue: number }> = {}
-  
+
   if (groupBy === 'day') {
-    for (let i = Math.floor((now.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)); i >= 0; i--) {
+    const days = Math.floor((now.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24))
+    for (let i = days; i >= 0; i--) {
       const d = subDays(startOfDay(now), i)
       const key = format(d, dateFormat)
       chartMap[key] = { date: key, orders: 0, revenue: 0 }
     }
   } else {
-    // Group by month
     const monthsDiff = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth())
     for (let i = monthsDiff; i >= 0; i--) {
       const d = subMonths(now, i)
       const key = format(d, dateFormat)
-      if (!chartMap[key]) {
-        chartMap[key] = { date: key, orders: 0, revenue: 0 }
-      }
+      if (!chartMap[key]) chartMap[key] = { date: key, orders: 0, revenue: 0 }
     }
   }
 
-  // Isi data dari database
   orders.forEach(order => {
     const key = format(new Date(order.createdAt), dateFormat)
     if (chartMap[key]) {
@@ -83,8 +78,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
   })
 
   const chartData = Object.values(chartMap)
-  
-  // Statistik
+
   const totalOrders = orders.length
   const totalRevenue = orders.reduce((sum, order) => sum + order.finalAmount, 0)
   const periodDays = Math.ceil((now.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24))
@@ -100,7 +94,6 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
           <p className="text-purple-300">Pantau performa penjualan RIFAI Top Up.</p>
         </div>
 
-        {/* Filter Rentang Waktu */}
         <div className="flex gap-2 flex-wrap">
           {[
             { key: '7d', label: '7 Hari' },
@@ -122,7 +115,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: {
           ))}
         </div>
       </div>
-      
+
       <DashboardCharts stats={stats} chartData={chartData} range={range} />
     </div>
   )
