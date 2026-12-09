@@ -19,8 +19,7 @@ export default function OrderClient({ game }: { game: any }) {
   const [selectedProduct, setSelectedProduct] = useState<any>(null)
   const [payment, setPayment] = useState('')
   const [phone, setPhone] = useState('')
-  const [email, setEmail] = useState('') // BARU: State untuk Email
-  const [promoCode, setPromoCode] = useState('') // BARU: State untuk Kode Promo
+  const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
 
   const requireZone = NEED_ZONE_ID.includes(game.slug)
@@ -56,8 +55,7 @@ export default function OrderClient({ game }: { game: any }) {
           accountUserId: userId,
           accountZone: requireZone ? zoneId : '',
           contactPhone: phone,
-          contactEmail: email, // BARU: Kirim email ke database
-          promoCode: promoCode, // BARU: Kirim kode promo ke database
+          contactEmail: email,
         }),
       })
       const data = await res.json()
@@ -148,31 +146,13 @@ export default function OrderClient({ game }: { game: any }) {
           className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white mb-3"
         />
         
-        {/* BARU: Input Email */}
         <input
           type="email"
           placeholder="Email (untuk bukti transaksi - opsional)"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white mb-4"
+          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white mb-6"
         />
-
-        {/* BARU: Input Kode Promo */}
-        <div className="flex gap-2 mb-6">
-          <input
-            placeholder="Kode Promo (jika ada)"
-            value={promoCode}
-            onChange={(e) => setPromoCode(e.target.value)}
-            className="flex-1 px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white uppercase"
-          />
-          <button 
-            type="button"
-            onClick={() => alert('Kode promo akan diproses saat checkout!')}
-            className="bg-purple-700 hover:bg-purple-600 text-white px-5 py-3 rounded-lg font-bold text-sm transition whitespace-nowrap"
-          >
-            Pakai
-          </button>
-        </div>
 
         {/* Ringkasan Pesanan */}
         {selectedProduct && (
