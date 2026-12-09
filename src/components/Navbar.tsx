@@ -15,16 +15,12 @@ export default function Navbar() {
     <nav className="sticky top-0 z-40 bg-[#2d1b69]/90 backdrop-blur-md border-b border-purple-700/50">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between max-w-6xl">
         
-        {/* Logo di Kiri */}
         <Link href="/" className="font-bold flex items-center gap-2 flex-shrink-0">
           <span className="bg-purple-600 px-2 py-1 rounded-lg text-white text-sm md:text-xl">RIFAI</span>
           <span className="text-purple-200 text-sm md:text-xl">Top Up</span>
         </Link>
 
-        {/* Container Menu (Relative supaya dropdown posisinya pas di bawah tombol) */}
         <div className="relative">
-          
-          {/* Tombol Garis 3 (Hamburger) */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="text-white p-2 hover:bg-purple-700/50 rounded-lg transition focus:outline-none"
@@ -41,7 +37,6 @@ export default function Navbar() {
             )}
           </button>
 
-          {/* Dropdown Menu (Muncul Mengambang di Bawah Tombol) */}
           {isOpen && (
             <div className="absolute right-0 mt-2 w-56 bg-[#2d1b69] border border-purple-700/50 rounded-xl shadow-2xl overflow-hidden z-50">
               {menuItems.map((item) => (

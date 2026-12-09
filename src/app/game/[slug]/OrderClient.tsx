@@ -4,7 +4,6 @@ import { useRouter } from 'next/navigation'
 
 const rupiah = (n: number) => 'Rp' + n.toLocaleString('id-ID')
 
-// Daftar game yang MEMBUTUHKAN Zone ID (Server ID)
 const NEED_ZONE_ID = [
   'mobile-legends',
   'genshin-impact',
@@ -20,6 +19,8 @@ export default function OrderClient({ game }: { game: any }) {
   const [selectedProduct, setSelectedProduct] = useState<any>(null)
   const [payment, setPayment] = useState('')
   const [phone, setPhone] = useState('')
+  const [email, setEmail] = useState('') // BARU: State untuk Email
+  const [promoCode, setPromoCode] = useState('') // BARU: State untuk Kode Promo
   const [loading, setLoading] = useState(false)
 
   const requireZone = NEED_ZONE_ID.includes(game.slug)
@@ -38,7 +39,7 @@ export default function OrderClient({ game }: { game: any }) {
 
   async function beli() {
     if (!userId || !selectedProduct || !payment || !phone) {
-      alert('Lengkapi semua data!')
+      alert('Lengkapi semua data wajib!')
       return
     }
     if (requireZone && !zoneId) {
@@ -54,8 +55,9 @@ export default function OrderClient({ game }: { game: any }) {
           productId: selectedProduct.id,
           accountUserId: userId,
           accountZone: requireZone ? zoneId : '',
-          paymentMethod: payment,
           contactPhone: phone,
+          contactEmail: email, // BARU: Kirim email ke database
+          promoCode: promoCode, // BARU: Kirim kode promo ke database
         }),
       })
       const data = await res.json()
@@ -135,19 +137,46 @@ export default function OrderClient({ game }: { game: any }) {
         </div>
       </div>
 
-      {/* Step 4: Kontak & Ringkasan */}
+      {/* Step 4: Kontak & Konfirmasi */}
       <div className="bg-white/5 p-6 rounded-xl border border-white/10">
         <h2 className="text-xl font-bold mb-4 text-purple-400">④ Kontak & Konfirmasi</h2>
+        
         <input
-          placeholder="Nomor WhatsApp (08xxx)"
+          placeholder="Nomor WhatsApp (08xxx) *"
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
+          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white mb-3"
+        />
+        
+        {/* BARU: Input Email */}
+        <input
+          type="email"
+          placeholder="Email (untuk bukti transaksi - opsional)"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
           className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white mb-4"
         />
 
+        {/* BARU: Input Kode Promo */}
+        <div className="flex gap-2 mb-6">
+          <input
+            placeholder="Kode Promo (jika ada)"
+            value={promoCode}
+            onChange={(e) => setPromoCode(e.target.value)}
+            className="flex-1 px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white uppercase"
+          />
+          <button 
+            type="button"
+            onClick={() => alert('Kode promo akan diproses saat checkout!')}
+            className="bg-purple-700 hover:bg-purple-600 text-white px-5 py-3 rounded-lg font-bold text-sm transition whitespace-nowrap"
+          >
+            Pakai
+          </button>
+        </div>
+
+        {/* Ringkasan Pesanan */}
         {selectedProduct && (
           <div className="bg-black/40 rounded-lg p-4 mb-4">
-            {/* BARU: Tampilkan User ID / Username & Zone ID */}
             {userId && (
               <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
                 <span className="text-gray-400">
