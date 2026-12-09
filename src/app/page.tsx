@@ -18,6 +18,7 @@ const GAME_LOGOS: Record<string, string> = {
   'call-of-duty-mobile': '/images/games/call-of-duty-mobile.jpg',
   'magic-chess-go-go': '/images/games/magic-chess-go-go.jpg',
   'the-spike-cross': '/images/games/the-spike-cross.jpg',
+  'domino-island': '/images/games/domino-island.jpg',
 }
 
 type GameItem = {
