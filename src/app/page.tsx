@@ -33,18 +33,19 @@ function GameCard({ game }: { game: GameItem }) {
   return (
     <Link
       href={`/game/${game.slug}`}
-      className="bg-[#3b2878] hover:bg-[#4c3499] rounded-xl p-4 flex items-center gap-4 transition-all group border border-purple-700/50 shadow-md"
+      className="bg-[#3b2878] hover:bg-[#4c3499] rounded-xl p-3 md:p-4 flex items-center gap-3 md:gap-4 transition-all group border border-purple-700/50 shadow-md"
     >
       {logo ? (
-        <img src={logo} alt={game.name} className="w-14 h-14 rounded-lg object-cover shadow-sm bg-black/20" />
+        <img src={logo} alt={game.name} className="w-12 h-12 md:w-14 md:h-14 rounded-lg object-cover shadow-sm bg-black/20 flex-shrink-0" />
       ) : (
-        <div className="w-14 h-14 rounded-lg bg-purple-900 flex items-center justify-center text-2xl shadow-sm">🎮</div>
+        <div className="w-12 h-12 md:w-14 md:h-14 rounded-lg bg-purple-900 flex items-center justify-center text-2xl shadow-sm flex-shrink-0">🎮</div>
       )}
       <div className="flex-1 min-w-0">
-        <h3 className="text-white font-bold text-sm truncate group-hover:text-purple-200 transition-colors">
+        {/* Font diperkecil di HP (11px) & hapus line-clamp biar tidak kepotong "..." */}
+        <h3 className="text-white font-bold text-[11px] md:text-sm leading-tight group-hover:text-purple-200 transition-colors break-words">
           {game.name}
         </h3>
-        <p className="text-purple-300 text-xs truncate mt-1">
+        <p className="text-purple-300 text-[10px] md:text-xs truncate mt-1">
           {game.badge || game.description || 'Top Up Termurah'}
         </p>
       </div>
@@ -64,7 +65,7 @@ export default async function Home() {
   return (
     <div className="container mx-auto px-4 py-8 max-w-6xl">
 
-      {/* ===== BANNER GAMBAR (BERSIH + HEIGHT LIMIT) ===== */}
+      {/* ===== BANNER GAMBAR ===== */}
       <div className="rounded-2xl overflow-hidden mb-8 shadow-2xl border border-purple-500/30">
         <img
           src="/images/banner.png"
@@ -104,7 +105,7 @@ export default async function Home() {
         ))}
       </div>
 
-      {/* ===== TOMBOL CS (DI SINI, DI DALAM CONTAINER) ===== */}
+      {/* ===== TOMBOL CS ===== */}
       <a
         href="https://wa.me/6281376947079?text=Halo%20admin%20RIFAI%20Top%20Up"
         target="_blank"
