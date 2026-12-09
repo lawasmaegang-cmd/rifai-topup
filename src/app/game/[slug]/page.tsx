@@ -6,12 +6,18 @@ import GameLogo from '@/components/GameLogo'
 const prisma = new PrismaClient()
 
 const GAME_LOGOS: Record<string, string> = {
-  'free-fire': '/images/games/free-fire.webp',
+  'free-fire': '/images/games/free-fire.jpg',
+  'free-fire-max': '/images/games/free-fire-max.jpg',
   'mobile-legends': '/images/games/mobile-legends.jpg',
   'pubg-mobile': '/images/games/pubg-mobile.jpg',
   'roblox': '/images/games/roblox.jpg',
   'genshin-impact': '/images/games/genshin-impact.jpg',
   'valorant': '/images/games/valorant.jpg',
+  'honor-of-kings': '/images/games/honor-of-kings.jpg',
+  'arena-of-valor': '/images/games/arena-of-valor.jpg',
+  'call-of-duty-mobile': '/images/games/call-of-duty-mobile.jpg',
+  'magic-chess-go-go': '/images/games/magic-chess-go-go.jpg',
+  'the-spike-cross': '/images/games/the-spike-cross.jpg',
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
