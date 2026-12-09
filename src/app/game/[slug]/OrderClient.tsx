@@ -4,6 +4,15 @@ import { useRouter } from 'next/navigation'
 
 const rupiah = (n: number) => 'Rp' + n.toLocaleString('id-ID')
 
+// Daftar game yang MEMBUTUHKAN Zone ID (Server ID)
+const NEED_ZONE_ID = [
+  'mobile-legends',
+  'genshin-impact',
+  'honor-of-kings',
+  'arena-of-valor',
+  'magic-chess-go-go',
+]
+
 export default function OrderClient({ game }: { game: any }) {
   const router = useRouter()
   const [userId, setUserId] = useState('')
@@ -12,6 +21,12 @@ export default function OrderClient({ game }: { game: any }) {
   const [payment, setPayment] = useState('')
   const [phone, setPhone] = useState('')
   const [loading, setLoading] = useState(false)
+
+  // Cek apakah game ini butuh Zone ID
+  const requireZone = NEED_ZONE_ID.includes(game.slug)
+  
+  // Cek apakah game ini Roblox (untuk ubah teks User ID jadi Username)
+  const isRoblox = game.slug === 'roblox'
 
   const paymentMethods = [
     { id: 'qris', name: 'QRIS', fee: 0 },
@@ -25,8 +40,13 @@ export default function OrderClient({ game }: { game: any }) {
   ]
 
   async function beli() {
+    // Validasi: kalau game butuh Zone ID, zoneId wajib diisi
     if (!userId || !selectedProduct || !payment || !phone) {
       alert('Lengkapi semua data!')
+      return
+    }
+    if (requireZone && !zoneId) {
+      alert('Zone ID wajib diisi untuk game ini!')
       return
     }
     setLoading(true)
@@ -37,7 +57,7 @@ export default function OrderClient({ game }: { game: any }) {
         body: JSON.stringify({
           productId: selectedProduct.id,
           accountUserId: userId,
-          accountZone: zoneId,
+          accountZone: requireZone ? zoneId : '',
           paymentMethod: payment,
           contactPhone: phone,
         }),
@@ -62,17 +82,19 @@ export default function OrderClient({ game }: { game: any }) {
       <div className="bg-white/5 p-6 rounded-xl border border-white/10">
         <h2 className="text-xl font-bold mb-4 text-purple-400">① Masukkan Data Akun</h2>
         <input
-          placeholder="User ID"
+          placeholder={isRoblox ? 'Username Roblox' : 'User ID'}
           value={userId}
           onChange={(e) => setUserId(e.target.value)}
           className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white mb-3"
         />
-        <input
-          placeholder="Zone ID (jika ada)"
-          value={zoneId}
-          onChange={(e) => setZoneId(e.target.value)}
-          className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white"
-        />
+        {requireZone && (
+          <input
+            placeholder="Zone ID / Server ID"
+            value={zoneId}
+            onChange={(e) => setZoneId(e.target.value)}
+            className="w-full px-4 py-3 rounded-lg bg-black/40 border border-white/10 focus:border-purple-400 outline-none text-white"
+          />
+        )}
       </div>
 
       {/* Step 2: Pilih Nominal */}
