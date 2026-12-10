@@ -1,3 +1,4 @@
+import FloatingWA from '@/components/FloatingWA'
 import './globals.css'
 import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
@@ -21,7 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* Footer */}
         <Footer />
-      </body>
+          <FloatingWA />
+  </body>
     </html>
   )
 }
