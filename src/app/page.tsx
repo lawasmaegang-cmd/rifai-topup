@@ -21,7 +21,7 @@ const GAME_LOGOS: Record<string, string> = {
 }
 
 // Daftar slug game yang akan masuk kategori Populer
-const POPULAR_SLUGS = ['free-fire', 'free-fire-max', 'pubg-mobile', 'valorant']
+const POPULAR_SLUGS = ['mobile-legends', 'free-fire', 'free-fire-max', 'pubg-mobile', 'valorant']
 
 export default async function Home() {
   const allGames = await prisma.game.findMany({
