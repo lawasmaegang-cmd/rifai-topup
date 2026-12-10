@@ -59,7 +59,7 @@ export default async function Home() {
           src="/images/banner.png" 
           alt="RIFAI Top Up Banner" 
           fill 
-          className="object-cover object-center"
+          className="object-contain object-center bg-[#1a0f3d]"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1e1545] to-transparent"></div>
