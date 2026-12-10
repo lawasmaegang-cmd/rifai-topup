@@ -24,6 +24,7 @@ model Game {
 }
 
 model Product {
+  category String?
   id           String   @id @default(cuid())
   gameId       String
   name         String

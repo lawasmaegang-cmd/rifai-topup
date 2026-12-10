@@ -36,6 +36,17 @@ export default function OrderClient({ game }: { game: any }) {
     { id: 'mandiri', name: 'Mandiri VA', fee: 1500 },
   ]
 
+  // Grouping produk berdasarkan kategori
+  const hasCategory = game.products.some((p: any) => p.category)
+  const groupedProducts: Record<string, any[]> = {}
+  if (hasCategory) {
+    game.products.forEach((p: any) => {
+      const cat = p.category || 'Lainnya'
+      if (!groupedProducts[cat]) groupedProducts[cat] = []
+      groupedProducts[cat].push(p)
+    })
+  }
+
   async function beli() {
     if (!userId || !selectedProduct || !payment || !phone) {
       alert('Lengkapi semua data wajib!')
@@ -96,22 +107,55 @@ export default function OrderClient({ game }: { game: any }) {
       {/* Step 2: Pilih Nominal */}
       <div className="bg-white/5 p-6 rounded-xl border border-white/10">
         <h2 className="text-xl font-bold mb-4 text-purple-400">② Pilih Nominal</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-          {game.products.map((p: any) => (
-            <button
-              key={p.id}
-              onClick={() => setSelectedProduct(p)}
-              className={`p-4 rounded-xl border text-left transition ${
-                selectedProduct?.id === p.id
-                  ? 'border-purple-400 bg-purple-500/20 shadow-lg shadow-purple-500/30'
-                  : 'border-white/10 bg-black/30 hover:border-purple-400/50'
-              }`}
-            >
-              <div className="text-xs text-gray-400">💎 {p.nominal} Diamond</div>
-              <div className="font-bold text-cyan-400">{rupiah(p.sellingPrice)}</div>
-            </button>
-          ))}
-        </div>
+        
+        {hasCategory ? (
+          // TAMPILAN BERKATEGORI (The Spike Cross, dll)
+          <div className="space-y-6">
+            {Object.entries(groupedProducts).map(([category, products]) => (
+              <div key={category}>
+                <h3 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+                  <span className="w-1 h-5 bg-purple-500 rounded-full"></span>
+                  {category}
+                  <span className="text-xs text-gray-400 font-normal">({products.length} produk)</span>
+                </h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {products.map((p: any) => (
+                    <button
+                      key={p.id}
+                      onClick={() => setSelectedProduct(p)}
+                      className={`p-4 rounded-xl border text-left transition ${
+                        selectedProduct?.id === p.id
+                          ? 'border-purple-400 bg-purple-500/20 shadow-lg shadow-purple-500/30'
+                          : 'border-white/10 bg-black/30 hover:border-purple-400/50'
+                      }`}
+                    >
+                      <div className="text-xs text-gray-400">💎 {p.name}</div>
+                      <div className="font-bold text-cyan-400">{rupiah(p.sellingPrice)}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          // TAMPILAN BIASA (ML, FF, PUBG, Valorant, dll)
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {game.products.map((p: any) => (
+              <button
+                key={p.id}
+                onClick={() => setSelectedProduct(p)}
+                className={`p-4 rounded-xl border text-left transition ${
+                  selectedProduct?.id === p.id
+                    ? 'border-purple-400 bg-purple-500/20 shadow-lg shadow-purple-500/30'
+                    : 'border-white/10 bg-black/30 hover:border-purple-400/50'
+                }`}
+              >
+                <div className="text-xs text-gray-400">💎 {p.name}</div>
+                <div className="font-bold text-cyan-400">{rupiah(p.sellingPrice)}</div>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Step 3: Metode Pembayaran */}
