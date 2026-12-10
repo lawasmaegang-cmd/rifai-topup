@@ -19,6 +19,8 @@ const GAME_LOGOS: Record<string, string> = {
   'magic-chess-go-go': '/images/games/magic-chess-go-go.jpg',
   'the-spike-cross': '/images/games/the-spike-cross.jpg',
   'domino-island': '/images/games/domino-island.jpg',
+  'delta-force': '/images/games/delta-force.jpg',
+  'blood-strike': '/images/games/blood-strike.jpg',
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

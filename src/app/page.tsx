@@ -18,6 +18,8 @@ const GAME_LOGOS: Record<string, string> = {
   'call-of-duty-mobile': '/images/games/call-of-duty-mobile.jpg',
   'the-spike-cross': '/images/games/the-spike-cross.jpg',
   'domino-island': '/images/games/domino-island.jpg',
+  'delta-force': '/images/games/delta-force.jpg',
+  'blood-strike': '/images/games/blood-strike.jpg',
 }
 
 // Daftar slug game yang akan masuk kategori Populer
