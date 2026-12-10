@@ -17,7 +17,7 @@ export default function Navbar() {
         
         <Link href="/" className="font-bold flex items-center gap-2 flex-shrink-0">
           <span className="bg-purple-600 px-2 py-1 rounded-lg text-white text-sm md:text-xl">RIFAI</span>
-          <span className="text-purple-200 text-sm md:text-xl">Top Up</span>
+          <span className="text-purple-200 text-sm md:text-xl">STORE</span>
         </Link>
 
         <div className="relative">
