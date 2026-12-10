@@ -20,6 +20,8 @@ const GAME_LOGOS: Record<string, string> = {
   'domino-island': '/images/games/domino-island.jpg',
   'delta-force': '/images/games/delta-force.jpg',
   'blood-strike': '/images/games/blood-strike.jpg',
+  'fc-mobile': '/images/games/fc-mobile.jpg',
+  'honkai-star-rail': '/images/games/honkai-star-rail.jpg',
 }
 
 // Daftar slug game yang akan masuk kategori Populer
