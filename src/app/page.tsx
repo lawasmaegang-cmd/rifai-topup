@@ -54,7 +54,7 @@ export default async function Home() {
       </div>
 
       {/* HERO BANNER */}
-      <div className="relative w-full h-[200px] md:h-[400px] overflow-hidden">
+      <div className="relative w-full max-w-6xl mx-auto aspect-video overflow-hidden rounded-2xl md:rounded-3xl border border-purple-700/30 shadow-2xl shadow-purple-900/40">
         <Image 
           src="/images/banner.png" 
           alt="RIFAI Top Up Banner" 
